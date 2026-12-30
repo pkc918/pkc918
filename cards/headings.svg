@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="54">
+  <style>
+    text { fill: #1f2328; font: 650 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; }
+    path { stroke: #bcc6d0; stroke-dasharray: 4 5; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      path { stroke: #484f58; }
+    }
+    @media (max-width: 440px) { text { font-size: 15px; } }
+    @media (max-width: 320px) { text { font-size: 13px; } }
+  </style>
+  <text x="25%" y="33">🛠️ Building</text>
+  <svg x="50%" width="2" height="54"><path d="M.5 12v30"/></svg>
+  <text x="75%" y="33">🤝 Contributing to</text>
+</svg>

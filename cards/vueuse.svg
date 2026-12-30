@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="112" lang="zh-CN">
+  <title>VueUse · 22,391 stars — Vue 组合式函数库，涵盖传感器和状态管理</title>
+  <style>
+    svg { --bg: #fff; --border: #c9d1d9; --text: #1f2328; --muted: #485563; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #111820; --border: #3d4854; --text: #f0f6fc; --muted: #b8c3cf; }
+    }
+    text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
+    .frame { width: calc(100% - 11px); }
+    .icon { transform: translate(20px, 19px); }
+    .name { font-size: 17px; font-weight: 650; fill: var(--text); transform: translate(60px, 40px); }
+    .stars { transform: translate(calc(100% - 21px), 34px); }
+    .stars text { font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
+    .rule { transform: translate(-21px, 60px); }
+    .wrapped { display: none; }
+    @media (max-width: 339px) {
+      .icon { transform: translate(16px, 13px) scale(.9); }
+      .name { font-size: 15px; transform: translate(49px, 32px); }
+      .stars { transform: translate(calc(100% - 14px), 27px) scale(.92); }
+      .rule { transform: translate(-21px, 48px); }
+      .single { display: none; }
+      .wrapped { display: inline; transform: translate(16px, 71px); }
+    }
+    @media (max-width: 279px) {
+      .icon { transform: translate(13px, 10px) scale(.72); }
+      .name { font-size: clamp(10px, 8vw, 14px); transform: translate(14px, 49px); }
+      .stars { transform: translate(calc(100% - 14px), 21px) scale(.92); }
+      .rule { transform: translate(-21px, 57px); }
+      .wrapped { transform: translate(14px, 77px); }
+      .wrapped text { font-size: clamp(9px, 7.5vw, 12px); }
+    }
+  </style>
+  <rect class="frame" x="5.5" y="5.5" height="101" rx="14" fill="var(--bg)" stroke="var(--border)"/>
+  <g class="icon">
+    <image width="30" height="30" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFKElEQVR4Aeycz24UORCHuxNppKz2tHvcXPcNloUDEhNOhCt34A3gBaIE8VDcyPBiafxN2lIzmozLdrmrZ6iIYmbadv35fS47ySFnnX+ZKuAATOXvOgfgAIwVMA7vHeAAjBUwDi/qgPW3r+vX377eldrLu893/799X2z/vfm4ztWJNTUxybm0XtahmSRnEYAwaT303W259bfD0BXb2dlDNgDW1MQc+pBzRc1opgZA4sjnlCkQQJUt9FU6CvyeAHS0U/HiAFRkLHfiAMq1U1npAFRkLHfiAMq1U1npAFRkLHfiAMq1U1npAFRkLHfiAMq1U1npAFRkLHfiAMq1U1k5IwCVfE/OiQMwRuoAHICxAsbhvQMcgLECxuG9AxyAsQLG4b0DHICxAsbhvQMaA0i5dwAphRqPO4DGAqfcO4CUQo3HHUBjgVPuHUBKocbjDqCxwCn3DiClUONxB9BY4JR7B5BSqPG4A2gscMr9aQJIVb2gcQdgDMMBOABjBYzDewc4AGMFjMN7BzgAYwWMw3sHOABjBYzDizrgoes2neHXMPSvDMM3DS0CIMvg6Vnn/1w8PdhoZBi62xrXtTlLN+0sAGqEeFw7rPnbP4/v0//nzE17aztDBGBzfbNpm0baOzuaP8KUmskc5qbmpcbPL+u6VqqZCEAq2dQ4xWCpeanxvn+4P7S7GWNOyk9qXCPXVIw4ngPAvAtImt397Pr9gNjRnl1/uMcYY06tnV/+UetCvD4HgNjpvomr53/ve1z8DLGjdd2wfrRid78srL2AgzPxZp0NAG2NheQW/682z37ofkiLFAMIu+2L1OlT8+Zs7adySD1fvajvVOm3oOQiBjDe6uLWwvmurZ7/1dXurl2f2p/JsdbnqJXIjRiAyJtg0kr5LhCEFE/R2P3h+Mk6KbIA6BxDF4vsAsRfhQ4V0xon1r5kAchprUOJXby7PDRsMqYl/vfrm7ucArIAjI6r7oHRR7ckCFq55B4/aJENQOMYIjCXMW3Pe0sjB3KxyiEbwHgMqXQBbY8AVsUTmxw04rP7c48f4mYDYJFWF+ALAbSOAPxJjZjEls5PzSsRH59FADS7gCQ4Av789O8s3x21iMXup44SKwJAIM0uwB+23ZUKP4nia9cQHv/Y7ljt59LdT9xiAHRBDXmC7zOOBbqB83nfeO4zhMcXwvM+d31qfq0GxQBIrIY86w9ZBIFwCHho7u4YQmOsxfC1O0frc60GVQAoIhxFV7y2MoREQLoC2woajimgTI3nu8baVnnhV6P2agCtjiIK3GeIugq/MgDK1Hgebd867WccPdRe67caAAnQhiTE+9/BqJWaNWpVAUAiY0IqP6Dhb6mmKT41qgHA2f2bG+6DU4awGTca5aqYKgAyChcTvw8/RQibcYNRppqpA+BiIlFaVS1Le0dNxKcsdQA4xWjVU4BADWwoamphzQCQ7LFDQHxqoJZW1hQASVNAuBe4nPl4NEbO5N464eYAKGC8F3p2FJ+XbOQYjpyenOfIcxYAsRB2FMVRZHy2oNfNXLt+WnMGgOmyuveAoNiFgNgKHzbG1Vy7fqqeCQASoFhAAAHj2cxmKnys1QxATAAIWNiB2zuiMYwoeh/imez4WHd8NQcQE+EVEFgQp58cUTU/VbN2caJTa7RFAYhJ8RqPqADjKhg7dmuAweiUqfEs2mQ+axex06lpny0WwL5keQYYjE6ZGs+iMe9Y7OgAHIuw0jwdgFSpRvMcQCNhpW4dgFSpRvMcQELY1sM/AQAA//+KAkALAAAABklEQVQDADDcRN9AoxrfAAAAAElFTkSuQmCC"/>
+  </g>
+  <text class="name">VueUse</text>
+  <g class="stars">
+    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-62 0)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
+    <text y="4.5" text-anchor="end">22,391</text>
+  </g>
+  <line class="rule" x1="42" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
+  <text class="single" x="21" y="88">Vue 组合式函数库，涵盖传感器和状态管理</text>
+  <g class="wrapped">
+    <text>Vue 组合式函数库，</text>
+    <text y="18">涵盖传感器和状态管理</text>
+  </g>
+</svg>

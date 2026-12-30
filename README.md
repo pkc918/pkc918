@@ -6,37 +6,10 @@
   <a href="mailto:xiaopan2000918@gmail.com" title="Gmail"><img src="./buttons/gmail.svg" alt="Gmail: xiaopan2000918@gmail.com" height="38" align="middle"></a>
 </p>
 
-<table width="100%" style="width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: auto;">
-<thead>
-<tr>
-<th width="2048" align="center" style="border-top-left-radius: 14px; border-right-style: dashed; border-bottom-style: dashed;"><h3 align="center">🛠️ Building</h3></th>
-<th width="2048" align="center" style="border-top-right-radius: 14px; border-left: 0; border-bottom-style: dashed;"><h3 align="center">🤝 Contributing to</h3></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td width="50%" valign="top" style="border-bottom-left-radius: 14px; border-top: 0; border-right-style: dashed;">
-
-**[Rawer](https://github.com/pkc918/Rawer)** <a href="https://github.com/pkc918/Rawer"><img src="https://img.shields.io/github/stars/pkc918/Rawer?style=social" alt="Rawer GitHub stars" height="16"></a> — AI 修图桌面应用，支持 RAW，会解释每一步调整。
-
-**[XTab](https://github.com/pkc918/XTab)** <a href="https://github.com/pkc918/XTab"><img src="https://img.shields.io/github/stars/pkc918/XTab?style=social" alt="XTab GitHub stars" height="16"></a> — 面向开发者的新标签页扩展，聚合搜索、RSS 与 GitHub 动态。
-
-**[mpc-plus](https://github.com/pkc918/mpc-plus)** <a href="https://github.com/pkc918/mpc-plus"><img src="https://img.shields.io/github/stars/pkc918/mpc-plus?style=social" alt="mpc-plus GitHub stars" height="16"></a> — 统一上传微信 / 抖音 / 支付宝 / 小红书小程序的多环境 CLI。
-
-**[DevPilot](https://github.com/pkc918/DevPilot)** <a href="https://github.com/pkc918/DevPilot"><img src="https://img.shields.io/github/stars/pkc918/DevPilot?style=social" alt="DevPilot GitHub stars" height="16"></a> — 跨平台端口监控工具，快速定位并关闭本机开发服务。
-
-</td>
-<td width="50%" valign="top" style="border-bottom-right-radius: 14px; border-top: 0; border-left: 0;">
-
-**[VueUse](https://github.com/vueuse/vueuse)** <a href="https://github.com/vueuse/vueuse"><img src="https://img.shields.io/github/stars/vueuse/vueuse?style=social" alt="VueUse GitHub stars" height="16"></a> — Vue 组合式函数库，涵盖浏览器 API、传感器与状态管理
-
-**[Vite DevTools](https://github.com/vitejs/devtools)** <a href="https://github.com/vitejs/devtools"><img src="https://img.shields.io/github/stars/vitejs/devtools?style=social" alt="Vite DevTools GitHub stars" height="16"></a> — 为 Vite 生态构建开发者工具的框架
-
-**[Ikun UI](https://github.com/ikun-svelte/ikun-ui)** <a href="https://github.com/ikun-svelte/ikun-ui"><img src="https://img.shields.io/github/stars/ikun-svelte/ikun-ui?style=social" alt="Ikun UI GitHub stars" height="16"></a> — 基于 Svelte 和 UnoCSS 的 UI 组件库
-
-**[vue-draggable-plus](https://github.com/Alfred-Skyblue/vue-draggable-plus)** <a href="https://github.com/Alfred-Skyblue/vue-draggable-plus"><img src="https://img.shields.io/github/stars/Alfred-Skyblue/vue-draggable-plus?style=social" alt="vue-draggable-plus GitHub stars" height="16"></a> — 支持 Vue 2 和 Vue 3 的拖拽排序组件
-
-</td>
-</tr>
-</tbody>
-</table>
+<p align="center">
+  <img src="./cards/headings.svg" width="100%" alt="🛠️ Building · 🤝 Contributing to" align="top"><br>
+  <a href="https://github.com/pkc918/Rawer"><img src="./cards/Rawer.svg" width="50%" align="top" alt="Rawer — 支持 RAW、逐步解释调整的 AI 修图桌面应用"></a><a href="https://github.com/vueuse/vueuse"><img src="./cards/vueuse.svg" width="50%" align="top" alt="VueUse — 涵盖浏览器 API、传感器和状态管理的 Vue 组合式函数库"></a><br>
+  <a href="https://github.com/pkc918/XTab"><img src="./cards/XTab.svg" width="50%" align="top" alt="XTab — 聚合搜索、RSS 与 GitHub 动态的开发者新标签页"></a><a href="https://github.com/vitejs/devtools"><img src="./cards/devtools.svg" width="50%" align="top" alt="Vite DevTools — 为 Vite 生态构建开发者工具的框架"></a><br>
+  <a href="https://github.com/pkc918/mpc-plus"><img src="./cards/mpc-plus.svg" width="50%" align="top" alt="mpc-plus — 微信、抖音、支付宝和小红书小程序的多环境上传 CLI"></a><a href="https://github.com/ikun-svelte/ikun-ui"><img src="./cards/ikun-ui.svg" width="50%" align="top" alt="Ikun UI — 基于 Svelte 和 UnoCSS 的 UI 组件库"></a><br>
+  <a href="https://github.com/pkc918/DevPilot"><img src="./cards/DevPilot.svg" width="50%" align="top" alt="DevPilot — 跨平台端口监控，快速定位并关闭本地开发服务"></a><a href="https://github.com/Alfred-Skyblue/vue-draggable-plus"><img src="./cards/vue-draggable-plus.svg" width="50%" align="top" alt="vue-draggable-plus — 支持 Vue 2 和 Vue 3 的拖拽排序组件"></a>
+</p>

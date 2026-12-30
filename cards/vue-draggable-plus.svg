@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="112" lang="zh-CN">
+  <title>vue-draggable-plus · 4,009 stars — 拖拽排序组件，兼容 Vue 2 和 Vue 3</title>
+  <style>
+    svg { --bg: #fff; --border: #c9d1d9; --text: #1f2328; --muted: #485563; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #111820; --border: #3d4854; --text: #f0f6fc; --muted: #b8c3cf; }
+    }
+    text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
+    .frame { width: calc(100% - 11px); }
+    .icon { transform: translate(20px, 19px); }
+    .name { font-size: 17px; font-weight: 650; fill: var(--text); transform: translate(60px, 40px); }
+    .stars { transform: translate(calc(100% - 21px), 34px); }
+    .stars text { font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
+    .rule { transform: translate(-21px, 60px); }
+    .wrapped { display: none; }
+    @media (max-width: 339px) {
+      .icon { transform: translate(16px, 13px) scale(.9); }
+      .name { font-size: 15px; transform: translate(49px, 32px); }
+      .stars { transform: translate(calc(100% - 14px), 27px) scale(.92); }
+      .rule { transform: translate(-21px, 48px); }
+      .single { display: none; }
+      .wrapped { display: inline; transform: translate(16px, 71px); }
+    }
+    @media (max-width: 279px) {
+      .icon { transform: translate(13px, 10px) scale(.72); }
+      .name { font-size: clamp(10px, 8vw, 14px); transform: translate(14px, 49px); }
+      .stars { transform: translate(calc(100% - 14px), 21px) scale(.92); }
+      .rule { transform: translate(-21px, 57px); }
+      .wrapped { transform: translate(14px, 77px); }
+      .wrapped text { font-size: clamp(9px, 7.5vw, 12px); }
+    }
+  </style>
+  <rect class="frame" x="5.5" y="5.5" height="101" rx="14" fill="var(--bg)" stroke="var(--border)"/>
+  <g class="icon">
+    <image width="30" height="30" href="data:image/png;base64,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"/>
+  </g>
+  <text class="name">vue-draggable-plus</text>
+  <g class="stars">
+    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-54 0)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
+    <text y="4.5" text-anchor="end">4,009</text>
+  </g>
+  <line class="rule" x1="42" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
+  <text class="single" x="21" y="88">拖拽排序组件，兼容 Vue 2 和 Vue 3</text>
+  <g class="wrapped">
+    <text>拖拽排序组件，</text>
+    <text y="18">兼容 Vue 2 和 Vue 3</text>
+  </g>
+</svg>
