@@ -1,10 +1,10 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 
 const projects = [
   {
     repo: 'pkc918/Rawer', title: 'Rawer',
-    description: ['支持 RAW 的 AI 修图', '工具，逐步解释每项调整'],
+    description: ['会修图，', '也会教你修图的 Agent'],
   },
   {
     repo: 'pkc918/XTab', title: 'XTab',
@@ -27,7 +27,7 @@ const projects = [
     description: ['为 Vite 生态构建', '开发者工具的框架'],
   },
   {
-    repo: 'ikun-svelte/ikun-ui', title: 'Ikun UI', lightTile: true,
+    repo: 'ikun-svelte/ikun-ui', title: 'Ikun UI',
     description: ['Svelte 组件库，', '用 UnoCSS 构建样式'],
   },
   {
@@ -36,27 +36,18 @@ const projects = [
   },
 ]
 
-function renderIcon(repo, lightTile) {
-  const [owner, name] = repo.split('/')
-  const logo = new URL(`./logos/${name}.png`, import.meta.url)
-  const organization = new URL(`./logos/${owner}.avatar.png`, import.meta.url)
-  const source = [logo, organization].find(existsSync)
-  const image = source
-    ? `data:image/png;base64,${readFileSync(source).toString('base64')}`
-    : readFileSync(new URL('../buttons/me.svg', import.meta.url), 'utf8').match(/data:image\/[^"]+/)?.[0]
-  if (!image) throw new Error(`Missing profile avatar for ${repo}`)
-  if (source !== logo) {
-    return `<clipPath id="avatar"><circle cx="15" cy="15" r="15"/></clipPath>
-    <image width="30" height="30" clip-path="url(#avatar)" href="${image}"/>`
+async function fetchAvatar(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(15000) })
+  const type = response.headers.get('content-type')?.split(';')[0]
+  if (!response.ok || !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(type)) {
+    throw new Error(`Invalid GitHub avatar: ${url} (${response.status}, ${type})`)
   }
-  if (lightTile) {
-    return `<rect width="30" height="30" rx="8" fill="#f6f8fa"/>
-    <image x="2" y="2" width="26" height="26" href="${image}"/>`
-  }
-  return `<image width="30" height="30" href="${image}"/>`
+  const bytes = Buffer.from(await response.arrayBuffer())
+  if (!bytes.length) throw new Error(`Empty GitHub avatar: ${url}`)
+  return `data:${type};base64,${bytes.toString('base64')}`
 }
 
-function renderCard({ title, repo, lightTile, description }, stars) {
+function renderCard({ title, description }, stars, avatar) {
   const summary = description.join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="112" lang="zh-CN">
   <title>${title} · ${stars} stars — ${summary}</title>
@@ -92,7 +83,8 @@ function renderCard({ title, repo, lightTile, description }, stars) {
   </style>
   <rect class="frame" x="5.5" y="5.5" height="101" rx="14" fill="var(--bg)" stroke="var(--border)"/>
   <g class="icon">
-    ${renderIcon(repo, lightTile)}
+    <clipPath id="avatar"><circle cx="15" cy="15" r="15"/></clipPath>
+    <image width="30" height="30" clip-path="url(#avatar)" href="${avatar}"/>
   </g>
   <text class="name">${title}</text>
   <g class="stars">
@@ -111,15 +103,22 @@ function renderCard({ title, repo, lightTile, description }, stars) {
 
 const fields = projects.map(({ repo }, index) => {
   const [owner, name] = repo.split('/')
-  return `repo${index}: repository(owner: "${owner}", name: "${name}") { stargazerCount }`
+  return `repo${index}: repository(owner: "${owner}", name: "${name}") { stargazerCount owner { avatarUrl(size: 64) } }`
 })
 const response = execFileSync('gh', ['api', 'graphql', '-f', `query={${fields.join('\n')}}`])
 const { data } = JSON.parse(response)
-const counts = projects.map((project, index) => data[`repo${index}`]?.stargazerCount)
-if (!counts.every(Number.isSafeInteger)) throw new Error('Missing GitHub star counts')
+const avatars = new Map()
+const cards = await Promise.all(projects.map(async (project, index) => {
+  const repository = data[`repo${index}`]
+  const url = repository?.owner?.avatarUrl
+  if (!url || !Number.isSafeInteger(repository.stargazerCount)) {
+    throw new Error(`Missing GitHub data for ${project.repo}`)
+  }
+  if (!avatars.has(url)) avatars.set(url, fetchAvatar(url))
+  return renderCard(project, repository.stargazerCount.toLocaleString('en-US'), await avatars.get(url))
+}))
 
 projects.forEach((project, index) => {
   const filename = project.repo.split('/')[1]
-  const stars = counts[index].toLocaleString('en-US')
-  writeFileSync(new URL(`../cards/${filename}.svg`, import.meta.url), renderCard(project, stars))
+  writeFileSync(new URL(`../cards/${filename}.svg`, import.meta.url), cards[index])
 })
