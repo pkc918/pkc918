@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="112" lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="92" lang="zh-CN">
   <title>DevPilot · 38 stars — 跨平台端口监控，定位并关闭本地服务</title>
   <style>
-    svg { --bg: #fff; --border: #c9d1d9; --text: #1f2328; --muted: #485563; }
+    svg { --bg: #fff; --border: #c9d1d9; --muted: #485563; --body-size: 13px; }
     @media (prefers-color-scheme: dark) {
-      svg { --bg: #111820; --border: #3d4854; --text: #f0f6fc; --muted: #b8c3cf; }
+      svg { --bg: #111820; --border: #3d4854; --muted: #b8c3cf; }
     }
-    text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
+    text { font: var(--body-size) -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
     .frame { width: calc(100% - 11px); }
-    .icon { transform: translate(20px, 19px); }
-    .name { font-size: 17px; font-weight: 650; fill: var(--text); transform: translate(60px, 40px); }
-    .stars { transform: translate(calc(100% - 21px), 34px); }
-    .stars text { font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
-    .rule { transform: translate(-21px, 60px); }
+    .icon { transform: translate(18px, 15px); }
+    .name { font-weight: bold; transform: translate(50px, 31.5px); }
+    .stars { transform: translate(calc(100% - 18px), 27px); }
+    .stars text { font: 600 12px ui-monospace, Menlo, Consolas, monospace; }
+    .rule { transform: translate(-18px, 48px); }
     .wrapped { display: none; }
-    @media (max-width: 339px) {
-      .icon { transform: translate(16px, 13px) scale(.9); }
-      .name { font-size: 15px; transform: translate(49px, 32px); }
-      .stars { transform: translate(calc(100% - 14px), 27px) scale(.92); }
-      .rule { transform: translate(-21px, 48px); }
+    @media (max-width: 329px) {
+      .icon { transform: translate(16px, 11px) scale(.92); }
+      .name { transform: translate(45px, 26.5px); }
+      .stars { transform: translate(calc(100% - 16px), 22px); }
+      .rule { transform: translate(-18px, 39px); }
       .single { display: none; }
-      .wrapped { display: inline; transform: translate(16px, 71px); }
+      .wrapped { display: inline; transform: translate(16px, 59px); }
     }
     @media (max-width: 279px) {
-      .icon { transform: translate(13px, 10px) scale(.72); }
-      .name { font-size: clamp(10px, 8vw, 14px); transform: translate(14px, 49px); }
-      .stars { transform: translate(calc(100% - 14px), 21px) scale(.92); }
-      .rule { transform: translate(-21px, 57px); }
-      .wrapped { transform: translate(14px, 77px); }
-      .wrapped text { font-size: clamp(9px, 7.5vw, 12px); }
+      svg { --body-size: clamp(9px, 7.5vw, 12px); }
+      .icon { transform: translate(14px, 10px) scale(.75); }
+      .name { transform: translate(14px, 42px); }
+      .stars { transform: translate(calc(100% - 14px), 19px) scale(.92); }
+      .rule { transform: translate(-18px, 48px); }
+      .wrapped { transform: translate(14px, 63px); }
     }
   </style>
-  <rect class="frame" x="5.5" y="5.5" height="101" rx="14" fill="var(--bg)" stroke="var(--border)"/>
+  <rect class="frame" x="5.5" y="5.5" height="81" rx="14" fill="var(--bg)" stroke="var(--border)"/>
   <g class="icon">
-    <clipPath id="avatar"><circle cx="15" cy="15" r="15"/></clipPath>
-    <image width="30" height="30" clip-path="url(#avatar)" href="data:image/jpeg;base64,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"/>
+    <clipPath id="avatar"><circle cx="12" cy="12" r="12"/></clipPath>
+    <image width="24" height="24" clip-path="url(#avatar)" href="data:image/jpeg;base64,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"/>
   </g>
   <text class="name">DevPilot</text>
   <g class="stars">
-    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-30 0)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
-    <text y="4.5" text-anchor="end">38</text>
+    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-26.5 0) scale(.86)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
+    <text y="4" text-anchor="end">38</text>
   </g>
-  <line class="rule" x1="42" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
-  <text class="single" x="21" y="88">跨平台端口监控，定位并关闭本地服务</text>
+  <line class="rule" x1="36" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
+  <text class="single" x="18" y="72">跨平台端口监控，定位并关闭本地服务</text>
   <g class="wrapped">
     <text>跨平台端口监控，</text>
-    <text y="18">定位并关闭本地服务</text>
+    <text y="16">定位并关闭本地服务</text>
   </g>
 </svg>

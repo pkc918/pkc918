@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 
 const projects = [
   {
@@ -18,22 +18,10 @@ const projects = [
     repo: 'pkc918/DevPilot', title: 'DevPilot',
     description: ['跨平台端口监控，', '定位并关闭本地服务'],
   },
-  {
-    repo: 'vueuse/vueuse', title: 'VueUse',
-    description: ['Vue 组合式函数库，', '涵盖传感器和状态管理'],
-  },
-  {
-    repo: 'vitejs/devtools', title: 'Vite DevTools',
-    description: ['为 Vite 生态构建', '开发者工具的框架'],
-  },
-  {
-    repo: 'ikun-svelte/ikun-ui', title: 'Ikun UI',
-    description: ['Svelte 组件库，', '用 UnoCSS 构建样式'],
-  },
-  {
-    repo: 'Alfred-Skyblue/vue-draggable-plus', title: 'vue-draggable-plus',
-    description: ['拖拽排序组件，', '兼容 Vue 2 和 Vue 3'],
-  },
+  { repo: 'vueuse/vueuse', title: 'VueUse' },
+  { repo: 'vitejs/devtools', title: 'Vite DevTools' },
+  { repo: 'ikun-svelte/ikun-ui', title: 'Ikun UI' },
+  { repo: 'Alfred-Skyblue/vue-draggable-plus', title: 'vue-draggable-plus' },
 ]
 
 async function fetchAvatar(url) {
@@ -47,63 +35,87 @@ async function fetchAvatar(url) {
   return `data:${type};base64,${bytes.toString('base64')}`
 }
 
-function renderCard({ title, description }, stars, avatar) {
-  const summary = description.join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="112" lang="zh-CN">
+function escapeMarkup(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+}
+
+function renderDescription(description, summary) {
+  if (description) {
+    return `<text class="single" x="18" y="72">${summary}</text>
+  <g class="wrapped">
+    <text>${escapeMarkup(description[0])}</text>
+    <text y="16">${escapeMarkup(description[1])}</text>
+  </g>`
+  }
+  return `<style>
+    .summary { display: flex; align-items: center; box-sizing: border-box; height: 100%; padding: 48px 18px 5px;
+      color: var(--muted); font: var(--body-size)/15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -.15px; }
+    .summary span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      overflow: hidden; overflow-wrap: anywhere; }
+    @media (max-width: 329px) { .summary { padding: 39px 16px 5px; } }
+    @media (max-width: 279px) {
+      .summary { padding: 48px 14px 5px; line-height: 12px; }
+      .summary span { -webkit-line-clamp: 3; }
+    }
+    @media (max-width: 159px) { .summary { padding-inline: 10px; letter-spacing: -.2px; } }
+  </style>
+  <foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="summary"><span>${summary}</span></div>
+  </foreignObject>`
+}
+
+function renderCard({ title, description }, stars, avatar, summary) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="92" lang="${description ? 'zh-CN' : 'en'}">
   <title>${title} · ${stars} stars — ${summary}</title>
   <style>
-    svg { --bg: #fff; --border: #c9d1d9; --text: #1f2328; --muted: #485563; }
+    svg { --bg: #fff; --border: #c9d1d9; --muted: #485563; --body-size: ${description ? '13px' : 'clamp(11px, 2.7vw, 13px)'}; }
     @media (prefers-color-scheme: dark) {
-      svg { --bg: #111820; --border: #3d4854; --text: #f0f6fc; --muted: #b8c3cf; }
+      svg { --bg: #111820; --border: #3d4854; --muted: #b8c3cf; }
     }
-    text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
+    text { font: var(--body-size) -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--muted); }
     .frame { width: calc(100% - 11px); }
-    .icon { transform: translate(20px, 19px); }
-    .name { font-size: 17px; font-weight: 650; fill: var(--text); transform: translate(60px, 40px); }
-    .stars { transform: translate(calc(100% - 21px), 34px); }
-    .stars text { font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
-    .rule { transform: translate(-21px, 60px); }
+    .icon { transform: translate(18px, 15px); }
+    .name { font-weight: bold; transform: translate(50px, 31.5px); }
+    .stars { transform: translate(calc(100% - 18px), 27px); }
+    .stars text { font: 600 12px ui-monospace, Menlo, Consolas, monospace; }
+    .rule { transform: translate(-18px, 48px); }
     .wrapped { display: none; }
-    @media (max-width: 339px) {
-      .icon { transform: translate(16px, 13px) scale(.9); }
-      .name { font-size: 15px; transform: translate(49px, 32px); }
-      .stars { transform: translate(calc(100% - 14px), 27px) scale(.92); }
-      .rule { transform: translate(-21px, 48px); }
+    @media (max-width: 329px) {
+      .icon { transform: translate(16px, 11px) scale(.92); }
+      .name { transform: translate(45px, 26.5px); }
+      .stars { transform: translate(calc(100% - 16px), 22px); }
+      .rule { transform: translate(-18px, 39px); }
       .single { display: none; }
-      .wrapped { display: inline; transform: translate(16px, 71px); }
+      .wrapped { display: inline; transform: translate(16px, 59px); }
     }
     @media (max-width: 279px) {
-      .icon { transform: translate(13px, 10px) scale(.72); }
-      .name { font-size: clamp(10px, 8vw, 14px); transform: translate(14px, 49px); }
-      .stars { transform: translate(calc(100% - 14px), 21px) scale(.92); }
-      .rule { transform: translate(-21px, 57px); }
-      .wrapped { transform: translate(14px, 77px); }
-      .wrapped text { font-size: clamp(9px, 7.5vw, 12px); }
+      svg { --body-size: clamp(9px, ${description ? '7.5vw' : '6.2vw'}, 12px); }
+      .icon { transform: translate(14px, 10px) scale(.75); }
+      .name { transform: translate(14px, 42px); }
+      .stars { transform: translate(calc(100% - 14px), 19px) scale(.92); }
+      .rule { transform: translate(-18px, 48px); }
+      .wrapped { transform: translate(14px, 63px); }
     }
   </style>
-  <rect class="frame" x="5.5" y="5.5" height="101" rx="14" fill="var(--bg)" stroke="var(--border)"/>
+  <rect class="frame" x="5.5" y="5.5" height="81" rx="14" fill="var(--bg)" stroke="var(--border)"/>
   <g class="icon">
-    <clipPath id="avatar"><circle cx="15" cy="15" r="15"/></clipPath>
-    <image width="30" height="30" clip-path="url(#avatar)" href="${avatar}"/>
+    <clipPath id="avatar"><circle cx="12" cy="12" r="12"/></clipPath>
+    <image width="24" height="24" clip-path="url(#avatar)" href="${avatar}"/>
   </g>
   <text class="name">${title}</text>
   <g class="stars">
-    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-${14 + stars.length * 8} 0)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
-    <text y="4.5" text-anchor="end">${stars}</text>
+    <path d="M0-7 2.2-2.5 7-1.8 3.5 1.5 4.3 6.5 0 4.2-4.3 6.5-3.5 1.5-7-1.8-2.2-2.5Z" transform="translate(-${12 + stars.length * 7.25} 0) scale(.86)" fill="#e9ac25" stroke="#cc9017" stroke-linejoin="round"/>
+    <text y="4" text-anchor="end">${stars}</text>
   </g>
-  <line class="rule" x1="42" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
-  <text class="single" x="21" y="88">${summary}</text>
-  <g class="wrapped">
-    <text>${description[0]}</text>
-    <text y="18">${description[1]}</text>
-  </g>
+  <line class="rule" x1="36" x2="100%" stroke="var(--border)" stroke-dasharray="4 4"/>
+  ${renderDescription(description, summary)}
 </svg>
 `
 }
 
 const fields = projects.map(({ repo }, index) => {
   const [owner, name] = repo.split('/')
-  return `repo${index}: repository(owner: "${owner}", name: "${name}") { stargazerCount owner { avatarUrl(size: 64) } }`
+  return `repo${index}: repository(owner: "${owner}", name: "${name}") { description stargazerCount owner { avatarUrl(size: 64) } }`
 })
 const response = execFileSync('gh', ['api', 'graphql', '-f', `query={${fields.join('\n')}}`])
 const { data } = JSON.parse(response)
@@ -115,10 +127,21 @@ const cards = await Promise.all(projects.map(async (project, index) => {
     throw new Error(`Missing GitHub data for ${project.repo}`)
   }
   if (!avatars.has(url)) avatars.set(url, fetchAvatar(url))
-  return renderCard(project, repository.stargazerCount.toLocaleString('en-US'), await avatars.get(url))
+  const summary = escapeMarkup(project.description?.join('') ?? repository.description?.trim() ?? '')
+  const svg = renderCard(project, repository.stargazerCount.toLocaleString('en-US'), await avatars.get(url), summary)
+  return { svg, summary }
 }))
 
+const altTexts = new Map()
 projects.forEach((project, index) => {
   const filename = project.repo.split('/')[1]
-  writeFileSync(new URL(`../cards/${filename}.svg`, import.meta.url), cards[index])
+  const { svg, summary } = cards[index]
+  writeFileSync(new URL(`../cards/${filename}.svg`, import.meta.url), svg)
+  if (!project.description) altTexts.set(filename, summary ? `${project.title} — ${summary}` : project.title)
 })
+
+const readmePath = new URL('../README.md', import.meta.url)
+const readme = readFileSync(readmePath, 'utf8')
+const updated = readme.replace(/(<img src="\.\/cards\/([^"]+)\.svg"[^>]*alt=")[^"]*"/g,
+  (tag, prefix, filename) => altTexts.has(filename) ? `${prefix}${altTexts.get(filename)}"` : tag)
+if (updated !== readme) writeFileSync(readmePath, updated)

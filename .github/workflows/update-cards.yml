@@ -22,9 +22,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Commit updated cards
         run: |
-          git add cards/
+          git add cards/ README.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh project stars and owner avatars'
+          git commit -m 'chore: refresh project cards and descriptions'
           git push
